@@ -20,6 +20,7 @@ const homeRoutes = require('./routes/home.routes');
 const { notFound, errorHandler } = require('./middleware/error.middleware');
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(
@@ -38,7 +39,7 @@ if (process.env.NODE_ENV !== 'test') {
 
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 300,
+  max: 2000,
   standardHeaders: true,
   legacyHeaders: false,
   message: { success: false, message: 'Too many requests, please try again later.' },
